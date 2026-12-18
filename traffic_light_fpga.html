@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verilog Traffic Light - Software FPGA</title>
+
+<style>
+body {
+    margin: 0;
+    background: #20252b;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    color: #62b6ff;
+    margin-bottom: 5px;
+}
+
+.controls {
+    margin: 15px;
+}
+
+button, label {
+    background: #2584d8;
+    color: white;
+    border: 0;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 4px;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+input {
+    display: none;
+}
+
+#message {
+    color: #ffd36b;
+    min-height: 22px;
+}
+
+canvas {
+    display: block;
+    width: min(95vw, 850px);
+    height: auto;
+    margin: 10px auto;
+    background: #343a40;
+}
+
+#phase {
+    color: #60e58d;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#simtime {
+    font-size: 17px;
+}
+
+.note {
+    color: #cbd2d9;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>TRAFFIC LIGHT CONTROL SYSTEM</h1>
+<p>Software FPGA Visual Demonstration — Verilog HDL</p>
+
+<div class="controls">
+    <label for="jsonFile">Load Verilog Simulation Data</label>
+    <input type="file" id="jsonFile" accept=".json">
+
+    <button id="play" disabled>Play</button>
+    <button id="pause" disabled>Pause</button>
+    <button id="restart" disabled>Restart</button>
+</div>
+
+<div id="message">
+    Load Simulation/traffic_data.json to begin.
+</div>
+
+<canvas id="road" width="850" height="540"></canvas>
+
+<div id="phase">Waiting for simulation data</div>
+
+<p id="simtime">Simulation time: —</p>
+
+<p class="note">
+    Traffic signals are driven by recorded Verilog simulation outputs.
+    Vehicle movement follows the corresponding green signal.
+</p>
+
+<script>
+
+const canvas = document.getElementById("road");
+const ctx = canvas.getContext("2d");
+
+const $ = id => document.getElementById(id);
+
+let events = [];
+let index = 0;
+let current = {};
+
+let playing = false;
+let startWall = 0;
+let startSim = 0;
+let endSim = 0;
+
+let playbackLength = 30000;
+let previousFrame = 0;
+
+const cars = [
+    {dir:"S", x:390, y:-35, color:"#42b7ff"},
+    {dir:"N", x:455, y:575, color:"#ffbd45"},
+    {dir:"E", x:-45, y:265, color:"#65df91"},
+    {dir:"W", x:895, y:325, color:"#e78aff"}
+];
+
+// ----------------------------------
+// DRAW TRAFFIC LIGHT LAMP
+// ----------------------------------
+
+function lamp(x, y, color, on) {
+
+    ctx.fillStyle = "#101010";
+    ctx.beginPath();
+    ctx.roundRect(x, y, 27, 27, 14);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(x + 13.5, y + 13.5, 8, 0, Math.PI * 2);
+
+    ctx.fillStyle = on ? color : "#353535";
+    ctx.fill();
+
+    if (on) {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 15;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+}
+
+// ----------------------------------
+// DRAW TRAFFIC SIGNAL
+// ----------------------------------
+
+function signal(x, y, vertical, red, yellow, green) {
+
+    ctx.fillStyle = "#111";
+    ctx.beginPath();
+
+    if (vertical) {
+        ctx.roundRect(x, y, 43, 112, 12);
+    } else {
+        ctx.roundRect(x, y, 112, 43, 12);
+    }
+
+    ctx.fill();
+
+    if (vertical) {
+
+        lamp(x + 8, y + 7, "#ff2525", red);
+        lamp(x + 8, y + 42, "#ffd21f", yellow);
+        lamp(x + 8, y + 77, "#00ed65", green);
+
+    } else {
+
+        lamp(x + 7, y + 8, "#ff2525", red);
+        lamp(x + 42, y + 8, "#ffd21f", yellow);
+        lamp(x + 77, y + 8, "#00ed65", green);
+    }
+}
+
+// ----------------------------------
+// DRAW ROAD INTERSECTION
+// ----------------------------------
+
+function drawRoad() {
+
+    ctx.fillStyle = "#444";
+    ctx.fillRect(0, 0, 850, 540);
+
+    ctx.fillStyle = "#292929";
+    ctx.fillRect(335, 0, 180, 540);
+    ctx.fillRect(0, 180, 850, 180);
+
+    ctx.strokeStyle = "white";
+    ctx.lineWidth = 3;
+    ctx.setLineDash([12, 9]);
+
+    ctx.beginPath();
+
+    ctx.moveTo(395, 0);
+    ctx.lineTo(395, 180);
+
+    ctx.moveTo(455, 0);
+    ctx.lineTo(455, 180);
+
+    ctx.moveTo(395, 360);
+    ctx.lineTo(395, 540);
+
+    ctx.moveTo(455, 360);
+    ctx.lineTo(455, 540);
+
+    ctx.moveTo(0, 240);
+    ctx.lineTo(335, 240);
+
+    ctx.moveTo(515, 240);
+    ctx.lineTo(850, 240);
+
+    ctx.moveTo(0, 300);
+    ctx.lineTo(335, 300);
+
+    ctx.moveTo(515, 300);
+    ctx.lineTo(850, 300);
+
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "white";
+    ctx.font = "bold 15px Arial";
+
+    ctx.fillText("NORTH", 375, 22);
+    ctx.fillText("SOUTH", 375, 525);
+    ctx.fillText("WEST", 12, 168);
+    ctx.fillText("EAST", 780, 168);
+}
+
+// ----------------------------------
+// DRAW ALL TRAFFIC SIGNALS
+// ----------------------------------
+
+function drawSignals() {
+
+    const nsR = !!current.ns_red;
+    const nsY = !!current.ns_yellow;
+    const nsG = !!current.ns_green;
+
+    const ewR = !!current.ew_red;
+    const ewY = !!current.ew_yellow;
+    const ewG = !!current.ew_green;
+
+    // North-South signals
+    signal(300, 65, false, nsR, nsY, nsG);
+    signal(540, 365, false, nsR, nsY, nsG);
+
+    // East-West signals
+    signal(280, 215, true, ewR, ewY, ewG);
+    signal(525, 215, true, ewR, ewY, ewG);
+}
+
+// ----------------------------------
+// DRAW VEHICLES
+// ----------------------------------
+
+function drawCars() {
+
+    cars.forEach(car => {
+
+        ctx.save();
+
+        ctx.fillStyle = car.color;
+        ctx.strokeStyle = "#111";
+        ctx.lineWidth = 2;
+
+        if (car.dir === "N" || car.dir === "S") {
+
+            ctx.beginPath();
+            ctx.roundRect(car.x, car.y, 27, 48, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#bdeaff";
+            ctx.fillRect(car.x + 4, car.y + 8, 19, 10);
+
+        } else {
+
+            ctx.beginPath();
+            ctx.roundRect(car.x, car.y, 48, 27, 6);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#bdeaff";
+            ctx.fillRect(car.x + 10, car.y + 4, 10, 19);
+        }
+
+        ctx.restore();
+    });
+}
+
+// ----------------------------------
+// MOVE VEHICLES ACCORDING TO SIGNALS
+// ----------------------------------
+
+function moveCars(dt) {
+
+    const nsGreen = !!current.ns_green;
+    const ewGreen = !!current.ew_green;
+
+    const speed = 0.13 * dt;
+
+    cars.forEach(car => {
+
+        // Vehicle moving South
+        if (car.dir === "S") {
+
+            if (nsGreen || car.y >= 190) {
+                car.y += speed;
+            } else {
+                car.y = Math.min(car.y, 190 - 48);
+            }
+
+            if (car.y > 550) car.y = -55;
+        }
+
+        // Vehicle moving North
+        if (car.dir === "N") {
+
+            if (nsGreen || car.y <= 330) {
+                car.y -= speed;
+            } else {
+                car.y = Math.max(car.y, 330);
+            }
+
+            if (car.y < -55) car.y = 550;
+        }
+
+        // Vehicle moving East
+        if (car.dir === "E") {
+
+            if (ewGreen || car.x >= 260) {
+                car.x += speed;
+            } else {
+                car.x = Math.min(car.x, 260 - 48);
+            }
+
+            if (car.x > 870) car.x = -55;
+        }
+
+        // Vehicle moving West
+        if (car.dir === "W") {
+
+            if (ewGreen || car.x <= 515) {
+                car.x -= speed;
+            } else {
+                car.x = Math.max(car.x, 515);
+            }
+
+            if (car.x < -55) car.x = 870;
+        }
+    });
+}
+
+// ----------------------------------
+// DISPLAY CURRENT TRAFFIC PHASE
+// ----------------------------------
+
+function updatePhase() {
+
+    const nsG = !!current.ns_green;
+    const nsY = !!current.ns_yellow;
+
+    const ewG = !!current.ew_green;
+    const ewY = !!current.ew_yellow;
+
+    let label = "ALL RED";
+
+    if (nsG) {
+        label = "NORTH-SOUTH GREEN";
+    }
+    else if (nsY) {
+        label = "NORTH-SOUTH YELLOW";
+    }
+    else if (ewG) {
+        label = "EAST-WEST GREEN";
+    }
+    else if (ewY) {
+        label = "EAST-WEST YELLOW";
+    }
+
+    $("phase").textContent = label;
+}
+
+// ----------------------------------
+// RENDER VISUAL SCENE
+// ----------------------------------
+
+function render(dt) {
+
+    drawRoad();
+    drawSignals();
+    moveCars(dt);
+    drawCars();
+    updatePhase();
+}
+
+// ----------------------------------
+// ANIMATION PLAYBACK
+// ----------------------------------
+
+function frame(now) {
+
+    const dt = Math.min(now - previousFrame, 50);
+    previousFrame = now;
+
+    if (playing) {
+
+        const fraction = Math.min(
+            1,
+            (now - startWall) / playbackLength
+        );
+
+        const target =
+            startSim + (endSim - startSim) * fraction;
+
+        while (
+            index < events.length &&
+            events[index].time <= target
+        ) {
+
+            current = events[index].signals;
+            index++;
+        }
+
+        $("simtime").textContent =
+            "Simulation time: " +
+            target.toExponential(4) +
+            " seconds";
+
+        if (fraction >= 1) {
+
+            playing = false;
+
+            $("play").disabled = false;
+            $("pause").disabled = true;
+
+            $("message").textContent =
+                "Simulation playback completed.";
+        }
+    }
+
+    render(dt);
+
+    requestAnimationFrame(frame);
+}
+
+// ----------------------------------
+// RESTART SIMULATION
+// ----------------------------------
+
+function restart() {
+
+    playing = false;
+    index = 0;
+
+    // Reset vehicles to their initial positions
+    cars[0].y = -35;
+    cars[1].y = 575;
+    cars[2].x = -45;
+    cars[3].x = 895;
+
+    if (events.length) {
+
+        current = events[0].signals;
+        index = 1;
+
+        $("simtime").textContent =
+            "Simulation time: " +
+            events[0].time.toExponential(4) +
+            " seconds";
+    }
+
+    $("play").disabled = events.length === 0;
+    $("pause").disabled = true;
+    $("restart").disabled = events.length === 0;
+
+    $("message").textContent =
+        "Simulation reset. Press Play to start.";
+}
+
+// ----------------------------------
+// LOAD VERILOG JSON SIMULATION DATA
+// ----------------------------------
+
+$("jsonFile").addEventListener("change", async e => {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    try {
+
+        const data = JSON.parse(await file.text());
+
+        if (
+            !Array.isArray(data) ||
+            !data.length ||
+            !data[0].signals ||
+            typeof data[0].time !== "number"
+        ) {
+            throw new Error("Unexpected JSON format.");
+        }
+
+        const required = [
+            "ns_red",
+            "ns_yellow",
+            "ns_green",
+            "ew_red",
+            "ew_yellow",
+            "ew_green"
+        ];
+
+        for (const name of required) {
+
+            if (!(name in data[0].signals)) {
+                throw new Error("Missing signal: " + name);
+            }
+        }
+
+        // IMPORTANT FIX:
+        // Merge records having identical timestamps.
+        // The final record at each timestamp contains
+        // the complete signal state after all updates.
+
+        const combined = new Map();
+
+        for (const event of data) {
+            combined.set(event.time, event);
+        }
+
+        events = Array.from(combined.values())
+            .sort((a, b) => a.time - b.time);
+
+        // Check all records have the required signals
+        for (const event of events) {
+
+            for (const name of required) {
+
+                if (!(name in event.signals)) {
+                    throw new Error(
+                        "Missing signal " + name +
+                        " at time " + event.time
+                    );
+                }
+            }
+        }
+
+        endSim = events[events.length - 1].time;
+
+        restart();
+
+        $("play").disabled = false;
+        $("restart").disabled = false;
+
+        $("message").textContent =
+            "Loaded " + events.length +
+            " complete Verilog signal states successfully.";
+
+    } catch (err) {
+
+        $("message").textContent =
+            "File error: " + err.message;
+
+        $("play").disabled = true;
+        $("pause").disabled = true;
+        $("restart").disabled = true;
+    }
+});
+
+// ----------------------------------
+// PLAY BUTTON
+// ----------------------------------
+
+$("play").addEventListener("click", () => {
+
+    if (!events.length) return;
+
+    if (index >= events.length) {
+        restart();
+    }
+
+    playing = true;
+
+    startWall = performance.now();
+
+    startSim = index > 1
+        ? events[index - 1].time
+        : events[0].time;
+
+    playbackLength = 30000;
+
+    $("play").disabled = true;
+    $("pause").disabled = false;
+
+    $("message").textContent =
+        "Playing actual Verilog simulation outputs.";
+});
+
+// ----------------------------------
+// PAUSE BUTTON
+// ----------------------------------
+
+$("pause").addEventListener("click", () => {
+
+    playing = false;
+
+    $("play").disabled = false;
+    $("pause").disabled = true;
+
+    $("message").textContent = "Playback paused.";
+});
+
+// ----------------------------------
+// RESTART BUTTON
+// ----------------------------------
+
+$("restart").addEventListener("click", restart);
+
+// ----------------------------------
+// START ANIMATION LOOP
+// ----------------------------------
+
+requestAnimationFrame(frame);
+
+</script>
+
+</body>
+</html>

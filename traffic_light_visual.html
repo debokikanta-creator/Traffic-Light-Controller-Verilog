@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Traffic Light Controller</title>
+<style>
+body {
+  background:#20252b; color:white;
+  font-family:Arial;text-align:center;
+}
+h1 {color:#64b5f6}
+.road {
+  width:360px;height:360px;background:#444;
+  margin:25px auto;position:relative;
+  border:4px solid white;
+}
+.vertical {
+  position:absolute;left:145px;width:70px;
+  height:100%;border-left:2px dashed white;
+  border-right:2px dashed white;
+}
+.horizontal {
+  position:absolute;top:145px;height:70px;
+  width:100%;border-top:2px dashed white;
+  border-bottom:2px dashed white;
+}
+.signal {
+  position:absolute;background:#151515;
+  padding:8px;border-radius:12px;
+  display:flex;gap:5px;
+}
+.light {
+  width:25px;height:25px;border-radius:50%;
+  background:#333;
+}
+.active-red {background:red;box-shadow:0 0 12px red}
+.active-yellow {background:yellow;box-shadow:0 0 12px yellow}
+.active-green {background:#00ed55;box-shadow:0 0 12px #00ed55}
+.north {top:5px;left:115px}
+.south {bottom:5px;left:115px}
+.east {right:5px;top:115px;flex-direction:column}
+.west {left:5px;top:115px;flex-direction:column}
+#status {font-size:20px;color:#69db91}
+#timer {font-size:28px}
+.car {
+ position:absolute;width:18px;height:32px;
+ background:#55baff;border-radius:5px;
+ left:171px;top:220px;
+}
+</style>
+</head>
+<body>
+<h1>TRAFFIC LIGHT CONTROL SYSTEM</h1>
+<p>Four-Way Intersection Simulation</p>
+
+<div class="road">
+ <div class="vertical"></div>
+ <div class="horizontal"></div>
+
+ <div class="signal north">
+  <i class="light" id="nr"></i>
+  <i class="light" id="ny"></i>
+  <i class="light" id="ng"></i>
+ </div>
+ <div class="signal south">
+  <i class="light" id="sr"></i>
+  <i class="light" id="sy"></i>
+  <i class="light" id="sg"></i>
+ </div>
+ <div class="signal east">
+  <i class="light" id="er"></i>
+  <i class="light" id="ey"></i>
+  <i class="light" id="eg"></i>
+ </div>
+ <div class="signal west">
+  <i class="light" id="wr"></i>
+  <i class="light" id="wy"></i>
+  <i class="light" id="wg"></i>
+ </div>
+ <div class="car" id="car"></div>
+</div>
+
+<h2 id="status">North-South GREEN</h2>
+<p id="timer">10</p>
+<p>Automatic Traffic Signal Controller</p>
+
+<script>
+const phases = [
+ ["GREEN","RED",10,"North-South GREEN"],
+ ["YELLOW","RED",3,"North-South YELLOW"],
+ ["RED","RED",1,"ALL RED"],
+ ["RED","GREEN",10,"East-West GREEN"],
+ ["RED","YELLOW",3,"East-West YELLOW"],
+ ["RED","RED",1,"ALL RED"]
+];
+
+let phase=0,remaining=phases[0][2];
+
+function update(){
+ let [ns,ew]=phases[phase];
+
+ ["n","s"].forEach(x=>set(x,ns));
+ ["e","w"].forEach(x=>set(x,ew));
+
+ document.getElementById("status").textContent=
+ phases[phase][3];
+ document.getElementById("timer").textContent=
+ "Time remaining: "+remaining+" seconds";
+
+ document.getElementById("car").style.display=
+ ns==="GREEN"?"block":"none";
+}
+
+function set(id,color){
+ ["red","yellow","green"].forEach(c=>{
+  document.getElementById(id+c[0]).className="light";
+ });
+ let el=document.getElementById(id+
+  (color==="GREEN"?"g":color==="YELLOW"?"y":"r"));
+ el.className="light active-"+color.toLowerCase();
+}
+
+update();
+setInterval(()=>{
+ remaining--;
+ if(remaining<=0){
+  phase=(phase+1)%phases.length;
+  remaining=phases[phase][2];
+ }
+ update();
+},1000);
+</script>
+</body>
+</html>

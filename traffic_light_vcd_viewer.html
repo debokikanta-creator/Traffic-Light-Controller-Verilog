@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traffic Light Controller — Verilog VCD Viewer</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#20252b;color:#f5f7fa;font-family:Arial,sans-serif;text-align:center;padding:18px}
+h1{color:#62b6ff;margin:0 0 8px;font-size:clamp(23px,4vw,34px)} .sub{margin:0 0 16px}
+.panel{max-width:760px;margin:auto}.road{position:relative;width:min(78vw,430px);height:min(78vw,430px);margin:12px auto 18px;background:#444;border:4px solid white;overflow:hidden}
+.road:before{content:"";position:absolute;left:0;right:0;top:40%;height:20%;background:#333}
+.road:after{content:"";position:absolute;top:0;bottom:0;left:40%;width:20%;background:#333}
+.lane{position:absolute;z-index:1;border-color:#eee;border-style:dashed;opacity:.9}
+.v1{top:0;bottom:0;left:40%;border-left:2px dashed #eee}.v2{top:0;bottom:0;left:60%;border-left:2px dashed #eee}
+.h1{left:0;right:0;top:40%;border-top:2px dashed #eee}.h2{left:0;right:0;top:60%;border-top:2px dashed #eee}
+.signal{position:absolute;z-index:3;background:#111;border-radius:15px;padding:7px;display:flex;gap:5px;box-shadow:0 2px 8px #222}
+.signal.vertical{flex-direction:column}.signal .lamp{width:25px;height:25px;border-radius:50%;background:#333;box-shadow:inset 0 0 4px #111}
+.lamp.red.on{background:#ff2020;box-shadow:0 0 13px #ff2020}.lamp.yellow.on{background:#ffd21f;box-shadow:0 0 13px #ffd21f}.lamp.green.on{background:#00e85a;box-shadow:0 0 13px #00e85a}
+.north{top:5px;left:50%;transform:translateX(-50%)}.south{bottom:5px;left:50%;transform:translateX(-50%)}
+.west{left:5px;top:50%;transform:translateY(-50%)}.east{right:5px;top:50%;transform:translateY(-50%)}
+.status{font-size:22px;font-weight:bold;color:#61e58e;min-height:30px}.time{font-size:19px;margin:8px 0 14px}
+.controls{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin:12px auto}
+button,label.file{background:#2584d8;color:white;border:0;border-radius:7px;padding:10px 15px;font-size:15px;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}input[type=file]{display:none}select{padding:8px;border-radius:6px}
+.note{color:#c8d0d9;font-size:14px;line-height:1.45}.message{min-height:22px;color:#ffd36b;font-size:14px}
+</style>
+</head>
+<body>
+<div class="panel">
+<h1>TRAFFIC LIGHT CONTROL SYSTEM</h1>
+<p class="sub">Live playback of your actual Verilog VCD output</p>
+<div class="controls">
+<label class="file" for="vcdFile">Choose traffic_light.vcd</label>
+<input id="vcdFile" type="file" accept=".vcd,text/plain">
+<button id="play" disabled>Play</button><button id="pause" disabled>Pause</button>
+<button id="restart" disabled>Restart</button>
+<label>Speed <select id="speed"><option value="1">1×</option><option value="5" selected>5×</option><option value="10">10×</option><option value="20">20×</option></select></label>
+</div>
+<div class="message" id="message">Choose Simulation/traffic_light.vcd to load the recorded Verilog signals.</div>
+<div class="road">
+<div class="lane v1"></div><div class="lane v2"></div><div class="lane h1"></div><div class="lane h2"></div>
+<div class="signal north"><span class="lamp red" id="nR"></span><span class="lamp yellow" id="nY"></span><span class="lamp green" id="nG"></span></div>
+<div class="signal south"><span class="lamp red" id="sR"></span><span class="lamp yellow" id="sY"></span><span class="lamp green" id="sG"></span></div>
+<div class="signal vertical west"><span class="lamp red" id="wR"></span><span class="lamp yellow" id="wY"></span><span class="lamp green" id="wG"></span></div>
+<div class="signal vertical east"><span class="lamp red" id="eR"></span><span class="lamp yellow" id="eY"></span><span class="lamp green" id="eG"></span></div>
+</div>
+<div class="status" id="status">Waiting for VCD file</div>
+<div class="time" id="time">Simulation time: —</div>
+<p class="note">North/South lamps follow ns_red, ns_yellow and ns_green. East/West lamps follow ew_red, ew_yellow and ew_green. This viewer replays recorded Verilog values; it does not generate a separate traffic-light sequence.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let events=[], index=0, timer=null, startWall=0, startSim=0, currentSim=0, timescale=1e-9;
+const signalNames=["ns_red","ns_yellow","ns_green","ew_red","ew_yellow","ew_green"];
+let ids={};
+function setGroup(prefix,r,y,g){
+  ["R","Y","G"].forEach((c,i)=>$(prefix+c).classList.toggle("on",[r,y,g][i]===1));
+}
+function render(values,simTime){
+  const ns=[values.ns_red||0,values.ns_yellow||0,values.ns_green||0];
+  const ew=[values.ew_red||0,values.ew_yellow||0,values.ew_green||0];
+  setGroup("n",...ns); setGroup("s",...ns); setGroup("w",...ew); setGroup("e",...ew);
+  let label="No active phase";
+  if(ns[2]) label="North–South GREEN";
+  else if(ns[1]) label="North–South YELLOW";
+  else if(ew[2]) label="East–West GREEN";
+  else if(ew[1]) label="East–West YELLOW";
+  else if(ns[0]&&ew[0]) label="ALL RED";
+  $("status").textContent=label;
+  $("time").textContent="Simulation time: "+formatTime(simTime);
+}
+function formatTime(t){return t.toFixed(6)+" s";}
+function parseVCD(src){
+  const lines=src.split(/\r?\n/); ids={}; let inHeader=true, tick=0, values={}, raw=[];
+  for(const line0 of lines){
+    const line=line0.trim(); if(!line)continue;
+    if(inHeader){
+      let m=line.match(/^\$timescale\s+(\d+)\s*(s|ms|us|ns|ps|fs)\s+\$end/i);
+      if(m){const scale={s:1,ms:1e-3,us:1e-6,ns:1e-9,ps:1e-12,fs:1e-15};timescale=Number(m[1])*scale[m[2].toLowerCase()];}
+      m=line.match(/^\$var\s+\S+\s+\d+\s+(\S+)\s+(\S+)/);
+      if(m && signalNames.includes(m[2]) && !(m[2] in ids)) ids[m[2]]=m[1];
+      if(line==="$enddefinitions $end"){inHeader=false; if(!Object.keys(ids).length)throw Error("No expected traffic-light signals found in VCD.");}
+      continue;
+    }
+    if(line[0]==="#"){tick=Number(line.slice(1));continue;}
+    if(line[0]==="b"||line[0]==="B"){
+      const m=line.match(/^[bB]([01xXzZ]+)\s+(\S+)/); if(!m)continue;
+      const name=Object.keys(ids).find(k=>ids[k]===m[2]); if(name)values[name]=m[1].toLowerCase().includes("1")?1:0;
+    }else{
+      const m=line.match(/^([01xXzZ])(\S+)/); if(!m)continue;
+      const name=Object.keys(ids).find(k=>ids[k]===m[2]); if(name)values[name]=m[1]==="1"?1:0;
+    }
+    raw.push({tick,values:{...values}});
+  }
+  if(!raw.length)throw Error("No signal value changes were found in the VCD.");
+  // Keep only time points at which one of the six outputs changes.
+  const compact=[]; let prev="";
+  for(const e of raw){const key=signalNames.map(n=>e.values[n]??0).join("");if(key!==prev){compact.push({tick:e.tick,values:e.values});prev=key;}}
+  if(!compact.length)throw Error("No traffic-light output transitions were found.");
+  return compact;
+}
+function applyUntil(targetTick){
+  while(index<events.length && events[index].tick<=targetTick){currentSim=events[index].tick*timescale;render(events[index].values,currentSim);index++;}
+  if(index>=events.length){pause();$("message").textContent="VCD playback complete.";}
+}
+function play(){
+  if(!events.length)return;
+  if(index>=events.length)restart();
+  $("play").disabled=true;$("pause").disabled=false;
+  const speed=Number($("speed").value);
+  startWall=performance.now();startSim=events[Math.max(0,index-1)].tick*timescale;
+  timer=setInterval(()=>{const target=startSim+(performance.now()-startWall)/1000*speed;const targetTick=target/timescale;applyUntil(targetTick);},25);
+}
+function pause(){if(timer){clearInterval(timer);timer=null;}$("play").disabled=!events.length;$("pause").disabled=true;}
+function restart(){pause();index=0;currentSim=0;if(events.length){render(events[0].values,events[0].tick*timescale);index=1;} $("message").textContent="Playback reset. Press Play to replay the VCD.";}
+$("vcdFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    const src=await file.text();events=parseVCD(src);index=0;pause();
+    $("play").disabled=false;$("restart").disabled=false;
+    render(events[0].values,events[0].tick*timescale);index=1;
+    $("message").textContent="Loaded "+file.name+" — "+events.length+" recorded output changes. Press Play.";
+  }catch(err){$("message").textContent="Could not load VCD: "+err.message;$("play").disabled=true;}
+});
+$("play").addEventListener("click",play);$("pause").addEventListener("click",pause);$("restart").addEventListener("click",restart);
+</script>
+</body>
+</html>

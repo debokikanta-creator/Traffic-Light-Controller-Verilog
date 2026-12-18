@@ -1,0 +1,1344 @@
+[
+  {
+    "time": 0.0,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 0.0,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.15e-07,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.15e-07,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.15e-07,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.15e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.15e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 3.15e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 4.15e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 4.15e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.149999999999999e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.149999999999999e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 6.149999999999999e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 6.149999999999999e-07,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 7.15e-07,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 7.15e-07,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 8.15e-07,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 8.15e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 9.15e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 9.15e-07,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 1.015e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 1.015e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.115e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.115e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.215e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.215e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.315e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.315e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.415e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.415e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.515e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 1.515e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 1.615e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 1.615e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.7149999999999999e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.7149999999999999e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.815e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.815e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.915e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 1.915e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.0149999999999998e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.0149999999999998e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.115e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 2.115e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 2.215e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 2.215e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.315e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.315e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.4149999999999997e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.4149999999999997e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.515e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.515e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.615e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.615e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.715e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 2.715e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 2.815e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 2.815e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.915e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 2.915e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.015e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.015e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.115e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.115e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.215e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.215e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.315e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 3.315e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 3.415e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 3.415e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.515e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.515e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.615e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.615e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.715e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.715e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.815e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.815e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 3.915e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 3.915e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 4.015e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 4.015e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.1149999999999996e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.1149999999999996e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.215e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.215e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.315e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.315e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.415e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.415e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.515e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 4.515e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 4.615e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 4.615e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.715e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.715e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.815e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.815e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.9149999999999995e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 4.9149999999999995e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.015e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.015e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.115e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 5.115e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 5.215e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 5.215e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.315e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.315e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.415e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.415e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.515e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.515e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 1,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.615e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.615e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.7149999999999995e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 5.7149999999999995e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 5.815e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 1
+    }
+  },
+  {
+    "time": 5.815e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 1,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.915e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 0,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 5.915e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 0,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 6.015e-06,
+    "signals": {
+      "ns_red": 1,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  },
+  {
+    "time": 6.015e-06,
+    "signals": {
+      "ns_red": 0,
+      "ns_yellow": 0,
+      "ns_green": 1,
+      "ew_red": 1,
+      "ew_yellow": 0,
+      "ew_green": 0
+    }
+  }
+]
